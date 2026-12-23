@@ -7,7 +7,7 @@ project(bh_fwtable_sim)
 target_sources(app PRIVATE src/main.c)
 
 # ───── Paths to inputs and tools ─────────────────────────────────────────
-set(TTSF_ROOT     "${ZEPHYR_BASE}/../tt-system-firmware")
+set(TTSF_ROOT     "${ZEPHYR_TT_SYSTEM_FIRMWARE_MODULE_DIR}")
 set(PROTO_DIR     "${TTSF_ROOT}/drivers/misc/bh_fwtable/spirom_protobufs")
 set(TXT_DIR       "${TTSF_ROOT}/boards/tenstorrent/tt_blackhole/spirom_data_tables/P150B")
 set(ENC_SCRIPT    "${TTSF_ROOT}/scripts/encode_spirom_bins.py")

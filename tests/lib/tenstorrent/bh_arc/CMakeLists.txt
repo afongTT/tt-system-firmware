@@ -11,8 +11,11 @@ target_include_directories(app PRIVATE ../../../../include)
 target_include_directories(app PRIVATE ../../../../lib/tenstorrent/bh_arc)
 target_include_directories(app PRIVATE ../../../../soc/tenstorrent/tt_blackhole/include)
 
+# Lets noc_translation.c see which NOC node each register write goes to.
+zephyr_link_libraries(-Wl,--wrap=NOC2AXITlbSetup)
+
 # ───── Paths to inputs and tools ─────────────────────────────────────────
-set(TTSF_ROOT     "${ZEPHYR_BASE}/../tt-system-firmware")
+set(TTSF_ROOT     "${ZEPHYR_TT_SYSTEM_FIRMWARE_MODULE_DIR}")
 set(PROTO_DIR     "${TTSF_ROOT}/drivers/misc/bh_fwtable/spirom_protobufs")
 set(TXT_DIR       "${TTSF_ROOT}/boards/tenstorrent/tt_blackhole/spirom_data_tables/P150B")
 set(ENC_SCRIPT    "${TTSF_ROOT}/scripts/encode_spirom_bins.py")
